@@ -1,0 +1,100 @@
+# ============================================================
+# config/tags_simulator.yaml
+# Config untuk testing dengan modbus_simulator.py
+# Tidak butuh hardware apapun!
+#
+# Usage:
+#   Terminal 1: python scripts/modbus_simulator.py
+#   Terminal 2: python main.py --config config/tags_simulator.yaml
+# ============================================================
+
+pi_server: "PISRVCISDEMO"
+af_server: "PISRVCISDEMO"
+af_database: "PLANT_DEMO"
+
+engine:
+  batch_size: 10
+  buffer_flush_interval: 5
+  max_buffer_records: 10000
+
+tags:
+
+  - pi_tag: "PLANT_DEMO.Pump01.Speed"
+    protocol: modbus
+    host: "127.0.0.1"
+    port: 502
+    address: 0
+    slave_id: 1
+    scale: 1.0
+    unit: RPM
+    interval: 1.0
+    range_lo: 0
+    range_hi: 3000
+    max_rate_of_change: 500
+    description: "Simulated Pump Speed"
+
+  - pi_tag: "PLANT_DEMO.Pump01.Temp"
+    protocol: modbus
+    host: "127.0.0.1"
+    port: 502
+    address: 1
+    slave_id: 1
+    scale: 0.1
+    unit: degC
+    interval: 1.0
+    range_lo: 0
+    range_hi: 120
+    description: "Simulated Motor Temperature"
+
+  - pi_tag: "PLANT_DEMO.Pump01.Pressure_Discharge"
+    protocol: modbus
+    host: "127.0.0.1"
+    port: 502
+    address: 2
+    slave_id: 1
+    scale: 0.01
+    unit: bar
+    interval: 1.0
+    range_lo: 0
+    range_hi: 10
+    description: "Simulated Discharge Pressure"
+
+  - pi_tag: "PLANT_DEMO.Pump01.Vibration_X"
+    protocol: modbus
+    host: "127.0.0.1"
+    port: 502
+    address: 3
+    slave_id: 1
+    scale: 0.01
+    unit: mm/s
+    interval: 1.0
+    range_lo: 0
+    range_hi: 25
+    max_rate_of_change: 10
+    description: "Simulated Vibration X-axis"
+
+  - pi_tag: "PLANT_DEMO.Pump01.FlowRate"
+    protocol: modbus
+    host: "127.0.0.1"
+    port: 502
+    address: 4
+    slave_id: 1
+    scale: 0.1
+    unit: m3/h
+    interval: 1.0
+    range_lo: 0
+    range_hi: 500
+    description: "Simulated Flow Rate"
+
+  - pi_tag: "PLANT_DEMO.Pump01.Pressure_Suction"
+    protocol: modbus
+    host: "127.0.0.1"
+    port: 502
+    address: 5
+    slave_id: 1
+    scale: 0.01
+    unit: bar
+    interval: 1.0
+    range_lo: 0
+    range_hi: 5
+    description: "Simulated Suction Pressure"

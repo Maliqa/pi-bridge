@@ -1,0 +1,154 @@
+# ============================================================
+# PI Bridge - Tag Configuration
+# Edit file ini untuk definisikan semua tag dari semua device
+# Tidak perlu edit kode Python sama sekali
+# ============================================================
+
+# PI System connection
+pi_server: "PISRVCISDEMO"
+af_server: "PISRVCISDEMO"
+af_database: "PLANT_DEMO"
+
+# Polling engine settings
+engine:
+  batch_size: 50           # Jumlah tag per batch write ke PI
+  buffer_flush_interval: 5 # Detik interval flush buffer ke PI
+  max_buffer_records: 50000
+
+# ============================================================
+# TAG DEFINITIONS
+# protocol options: modbus | opcua | opcda | mqtt | serial | rest
+# ============================================================
+
+tags:
+
+  # ── MODBUS TCP (PLC / VFD / Smart Meter) ──────────────────
+  - pi_tag: "PLANT_DEMO.Pump01.Speed"
+    protocol: modbus
+    host: "192.168.1.10"
+    port: 502
+    address: 0             # Holding register address (0-based)
+    slave_id: 1
+    scale: 1.0
+    unit: RPM
+    interval: 1.0
+    range_lo: 0
+    range_hi: 3600
+    max_rate_of_change: 500
+    description: "Pump 01 Speed from VFD"
+
+  - pi_tag: "PLANT_DEMO.Pump01.Temp"
+    protocol: modbus
+    host: "192.168.1.10"
+    port: 502
+    address: 1
+    slave_id: 1
+    scale: 0.1             # Raw integer / 10 = degC
+    unit: degC
+    interval: 2.0
+    range_lo: 0
+    range_hi: 150
+    description: "Pump 01 Motor Temperature"
+
+  - pi_tag: "PLANT_DEMO.Pump01.Vibration"
+    protocol: modbus
+    host: "192.168.1.10"
+    port: 502
+    address: 2
+    slave_id: 1
+    scale: 0.01
+    unit: mm/s
+    interval: 1.0
+    range_lo: 0
+    range_hi: 25
+    max_rate_of_change: 5
+    description: "Pump 01 Vibration Overall"
+
+  # ── OPC UA (Modern DCS - Honeywell Experion / ABB UA) ─────
+  - pi_tag: "PLANT_DEMO.Turbine01.Speed"
+    protocol: opcua
+    url: "opc.tcp://192.168.1.20:4840"
+    node_id: "ns=2;i=1001"
+    scale: 1.0
+    unit: RPM
+    interval: 1.0
+    range_lo: 0
+    range_hi: 3000
+    description: "Turbine 01 Speed from Experion"
+
+  - pi_tag: "PLANT_DEMO.Turbine01.Pressure_In"
+    protocol: opcua
+    url: "opc.tcp://192.168.1.20:4840"
+    node_id: "ns=2;i=1002"
+    scale: 0.01
+    unit: bar
+    interval: 1.0
+    description: "Turbine Inlet Pressure"
+
+  # ── OPC DA (Legacy DCS - ABB 800xA / Honeywell TDC) ───────
+  # NOTE: OPC DA only works on Windows
+  - pi_tag: "PLANT_DEMO.Well01.Pressure"
+    protocol: opcda
+    server: "ABB.OPC.Server.1"
+    tag: "GEO-WW-P-101.PV"
+    scale: 1.0
+    unit: bar
+    interval: 2.0
+    range_lo: 0
+    range_hi: 50
+    description: "Wellhead Pressure from ABB DCS"
+
+  - pi_tag: "PLANT_DEMO.Well01.Temp"
+    protocol: opcda
+    server: "ABB.OPC.Server.1"
+    tag: "GEO-WW-T-101.PV"
+    scale: 1.0
+    unit: degC
+    interval: 2.0
+    description: "Wellhead Temperature"
+
+  # ── MQTT (IoT Wireless Sensor / Edge Device) ──────────────
+  - pi_tag: "PLANT_DEMO.Field01.Temp"
+    protocol: mqtt
+    broker: "192.168.1.50"
+    port: 1883
+    topic: "sensors/field01/temp"
+    scale: 1.0
+    unit: degC
+    interval: 0            # 0 = event-driven (tidak polling)
+    description: "Field wireless temperature sensor"
+
+  - pi_tag: "PLANT_DEMO.Field01.Pressure"
+    protocol: mqtt
+    broker: "192.168.1.50"
+    port: 1883
+    topic: "sensors/field01/pressure"
+    scale: 1.0
+    unit: bar
+    interval: 0
+    description: "Field wireless pressure sensor"
+
+  # ── SERIAL RS-485 (Legacy Analyzer / Instrument) ──────────
+  - pi_tag: "PLANT_DEMO.Analyzer01.H2S"
+    protocol: serial
+    port: "COM3"           # Linux: /dev/ttyUSB0
+    baud: 9600
+    scale: 0.001
+    unit: ppm
+    interval: 5.0
+    range_lo: 0
+    range_hi: 100
+    description: "H2S Analyzer RS-485"
+
+  # ── REST API (Modern DCS / Cloud Sensor) ──────────────────
+  - pi_tag: "PLANT_DEMO.Weather.Temp"
+    protocol: rest
+    url: "http://192.168.1.60/api/sensors/temp"
+    method: GET
+    json_path: "data.temperature"  # path ke nilai dalam JSON
+    headers:
+      Authorization: "Bearer your-token-here"
+    scale: 1.0
+    unit: degC
+    interval: 10.0
+    description: "Weather station REST API"

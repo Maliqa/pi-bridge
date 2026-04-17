@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.eggs/
+*.egg
+
+# Virtual env
+venv/
+env/
+.venv/
+
+# PI Bridge runtime files
+logs/bridge.log
+logs/audit.db
+pi_mock_archive.db
+pi_buffer.db
+
+# Keep logs directory
+!logs/.gitkeep
+!cert/.gitkeep
+
+# Certs (generate locally)
+cert/*.pem
+cert/*.key
+cert/*.crt
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Config with real IPs/credentials (use tags.yaml.example)
+# Uncomment if you don't want to commit real config:
+# config/tags.yaml
